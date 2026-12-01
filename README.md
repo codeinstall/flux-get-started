@@ -1,2 +1,1 @@
-
-We’re getting repeated 502 responses when Token Manager requests a Cognito token through `gateway.integr-dev.dwpcloud.uk`, causing startup to fail. Can you check what’s causing this and confirm what we need to change on our side to resolve it?
+Hi YMChiemele, I can see `report_a_change_once` was included in the DEV credential rotation. We’re bringing RACO services back online and Token Manager is getting repeated 502 responses when requesting a Cognito token through `gateway.integr-dev.dwpcloud.uk`. Can you confirm how we should pick up the updated credentials and whether anything else needs changing on our side following the rotation?
