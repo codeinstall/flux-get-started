@@ -1,1 +1,1 @@
-Thanks Jyitayo, that’s the FinOps/tagging team. Our blockers relate to security policy approvals, so we’ve contacted Secure Development through #ask-secure-development. They have a SecDev MR Approval Request process for MRs that remain blocked after the vulnerabilities have been fixed. Some of the team are having trouble accessing the request button, which we’re following up on.
+..
