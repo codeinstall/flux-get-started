@@ -1,1 +1,1 @@
-..
+Reviewed the Terraform plans across development, test, preproduction and production. All four environments show consistent resource counts of 0 to add, 129 to change and 0 to destroy, with the `owner` and `infrastructure-support` tag changes shown from `donovan.artz@digital.j.gov.uk` to `ApplicationOperations@j.gov.uk`.
