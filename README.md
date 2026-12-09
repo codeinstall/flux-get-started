@@ -1,6 +1,1 @@
-Hi D,
-
-Thanks for the welcome and for outlining the process. All noted. 
-I'll ensure my timesheets are submitted every Friday via Replicon and follow up on any outstanding approvals.
-
-Regards,
+Hi team, we’ve seen the `policy::pipeline-integrity` job failing in our RACO pipeline with a `500 Internal Server Error` from the GitLab API. Other teams are reporting the same issue. Some have said re-running the job a few times gets it to pass but that hasn’t worked for us yet.
