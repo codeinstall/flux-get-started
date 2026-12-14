@@ -1,18 +1,9 @@
-Run the following from the repository root.
-git grep -inE 'dbbackup|db_backup|db-backup' -- terraform/environments/ccms-ebs
+Good afternoon,
 
+Thank you for the welcome.
 
-git grep -inE 'cloudwatch_metric_alarm|sns_topic|chatbot|slack|lambda_function|scheduler_schedule' -- terraform/environments/ccms-ebs
+I confirm that I have read and understood both the ZODIAC SAL and Kahootz SyOps and will adhere to the security requirements outlined in both documents.
 
+Please let me know if you also require a signed copy of the Certificate of Understanding.
 
-From the relevant AWS account:
-aws sts get-caller-identity
-
-
-aws s3api list-buckets \
-  --query "Buckets[?contains(Name, 'dbbackup')].Name" \
-  --output table
-
-
-
-git checkout -b feat/SRE-283-dbbackup-monitoring
+Kind regards
