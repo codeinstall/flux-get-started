@@ -1,9 +1,27 @@
-Following the identification of the cyber security incident on 26 November 2026, the RACO technical team redirected engineering resources from planned delivery activities towards incident investigation, credential rotation, vulnerability remediation and service recovery.
-
-Recovery required ongoing coordination with HCS, Citizen Information Platform Support, Integration, Secure Development, WAS and Pipeline Solutions. The team investigated authentication failures, gateway connectivity issues, pipeline failures and newly enforced security policies across multiple repositories.
-
-TEST gateway connectivity was restored on 3 December with DEV connectivity subsequently confirmed on 9 December. During this period, deployment failures restricted the team's ability to validate remediation changes and progress integration testing.
-
-Further delays were experienced due to additional security approval requirements, expired security reports, GitLab availability issues and repeated pipeline remediation. These continued beyond the restoration of gateway connectivity.
-
-The cumulative effort reduced engineering capacity available for feature development, end-to-end testing, Microservice Assessment remediation and staging readiness, impacting the planned MVP delivery timeline.
+```
+Technical timeline
+Date	Issue and impact to RACO	Actions taken by RACO
+26 Nov	DWP cyber security incident identified.	Reviewed potential exposure across RACO infrastructure, application credentials and deployment pipelines.
+27 Nov	GitLab Dedicated became unavailable, disrupting development and deployment activities.	Monitored incident communications and reviewed credentials and dependencies requiring remediation.
+30 Nov	Changes to GitLab were restricted to security remediation. Planned development activities were interrupted.	Reallocated engineering resources to vulnerability remediation across RACO repositories.
+30 Nov	Existing pipeline image configurations were flagged as critical vulnerabilities under newly enforced security policies.	Engaged Pipeline Solutions and updated affected pipeline jobs to use explicit container image references.
+30 Nov	Token Manager returned HTTP 503 errors and DEV deployments began failing. Cognito credential revocation was initially suspected.	Requested inclusion of RACO in the centrally managed Cognito credential rotation and investigated authentication failures.
+30 Nov	Rotation of application-managed secrets raised concerns around existing hashed and encrypted data.	Regenerated the GUID pepper and assessed the implications for DocumentDB, Redis and S3. Identified the need for a documented production key rotation process.
+30 Nov – 1 Dec	GitLab personal access tokens were revoked and authentication requirements changed.	Coordinated the removal of personal access tokens and SSH keys and migrated repository authentication to OAuth.
+1 Dec	Following Cognito credential rotation, Token Manager continued receiving HTTP 502 errors when requesting tokens.	Investigated with Citizen Information Platform Support and HCS. Established that further investigation was required with the Integration team.
+1–2 Dec	Merge requests continued requiring additional security approvals despite vulnerability remediation and successful peer reviews.	Engaged WAS and Secure Development to investigate dependency scanning policies and previously detected vulnerability findings.
+2 Dec	Integration confirmed that non-production ingress and egress gateways were unavailable. This affected Cognito, ECMS and downstream connectivity, preventing successful service startup and deployments.	Escalated the connectivity issues, requested restoration timescales for DEV and TEST and communicated the impact across the technical team.
+2 Dec	A further GitLab Dedicated outage interrupted remediation activity.	Monitored platform recovery and resumed activity following restoration at 11:44.
+3 Dec	TEST gateway connectivity was restored at 12:13. DEV remained unavailable.	Confirmed TEST gateway availability and advised engineers to use TEST for deployment validation where possible.
+4 Dec	Integration confirmed that DEV egress connectivity had been restored but the ingress gateway remained unavailable with no confirmed restoration date.	Continued chasing Integration for restoration and temporarily allowed the affected DEV deployment job to fail without blocking the wider remediation pipeline.
+4 Dec	Redis credentials required rotation across DEV and TEST.	Rotated Redis credentials and confirmed successful connectivity from the affected microservices at 10:18.
+4 Dec	Uncertainty remained around newly enforced security policies and the conditions required to merge remediation changes.	Reviewed the central security policy repository and produced Confluence guidance documenting the applicable approval requirements and remediation checks.
+4–8 Dec	Container scanning failures, vulnerable base images and pipeline template inconsistencies continued to affect multiple repositories.	Investigated template compatibility, updated dependencies, reviewed Nexus images and coordinated updated Node and LibreOffice base images.
+7 Dec	Remediated merge requests continued to be blocked by existing vulnerability policies, expired security reports and additional approval requirements.	Coordinated fresh pipeline runs and established the Secure Development approval request process for affected merge requests.
+9 Dec	The mandatory pipeline integrity job began failing with HTTP 500 errors from the GitLab API. Repeated attempts were unsuccessful.	Investigated the failures, identified similar reports from other teams and reported the issue for platform investigation.
+9 Dec	DEV deployment jobs began passing again.	Confirmed successful connectivity through the DEV gateway at 13:01, allowing affected deployment activities to resume.
+10 Dec	GitLab rate limiting, access inconsistencies and group membership issues caused further disruption.	Reviewed RACO GitLab access configuration and coordinated troubleshooting following central platform guidance.
+11 Dec	A separate HashiCorp security incident resulted in upstream Terraform and OpenTofu registries being blocked through Nexus.	Identified the impact on infrastructure delivery requiring new or uncached modules and providers.
+15–16 Dec	Outstanding pipeline security findings, secret detection false positives and GitLab account restrictions continued to consume engineering capacity.	Investigated dummy credentials flagged in unit tests, regenerated affected reports, reviewed the Git redaction process and submitted account recovery requests.
+18 Dec	Further GitLab security compliance work remained outstanding.	Continued pipeline remediation covering resource groups and artefact retention alongside outstanding Microservice Assessment activities.
+```
