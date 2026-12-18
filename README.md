@@ -1,5 +1,14 @@
 
+git checkout -b chore/disable-version-bump
+git commit -S -m "chore: disable incl. of the version bump component"
 
-I was going by the dates in the updated response pack (v3) shared yesterday, which has connectivity testing on 5 March, testing from 8 to 12 March and reporting from 15 to 19 March.
-
-@l, could you please confirm which dates we're working towards as the Certificate of Authority also reflects 5 to 19 March?
+includes.yaml:
+```
+- component: '${CI_SERVER_FQDN}/dwp/engineering/pipeline-solutions/gitlab/components/version-control/bump-version@0.3.2'
+  inputs:
+    source_branch: main
+    job_stage: '.post'
+    create_changelog: true
+  rules:
+    - if: '$ENABLE_VERSION_BUMP == "true"'
+```
