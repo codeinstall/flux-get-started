@@ -1,14 +1,3 @@
-
-git checkout -b chore/disable-version-bump
-git commit -S -m "chore: disable incl. of the version bump component"
-
-includes.yaml:
-```
-- component: '${CI_SERVER_FQDN}/dwp/engineering/pipeline-solutions/gitlab/components/version-control/bump-version@0.3.2'
-  inputs:
-    source_branch: main
-    job_stage: '.post'
-    create_changelog: true
-  rules:
-    - if: '$ENABLE_VERSION_BUMP == "true"'
-```
+git switch -c fix/ci-security-gl005-gl019
+git commit -S -m "fix: address GL005 and GL019 security findings by setting artifact expiry and deployment resource groups"
+fix: remediate CI/CD security findings GL005 and GL019
